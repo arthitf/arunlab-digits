@@ -1,0 +1,20 @@
+const fs=require('fs'),vm=require('vm'),A=require('assert');require('./mock.js');
+for(const f of['digits','commands'])vm.runInThisContext(fs.readFileSync(__dirname+'/../'+f+'.js','utf8'),f);
+globalThis.location={href:'https://x.io/a/commands.html?_host_Info=Word'};
+const {mk,str}=Mock;let n=0;const t=async(name,f)=>{await f();n++;console.log('ok',name)};
+(async()=>{
+ await t('ทั้งเอกสาร รวมหัว/ท้าย เชิงอรรถ และรูปแบบอักษรไม่ปน',async()=>{const shared=mk('ที่ 7');
+  D={body:[...mk('10'),...mk('2',{b:1}),...mk(' ข้อ ๓/2569')],secs:[{HPrimary:shared,FFirstPage:mk('หน้า 4')},{HPrimary:shared,HEvenPages:mk('88')}],foot:[mk('ดู 5')],end:[mk('6')]};
+  const r=await Digits.run('document',true,true);
+  A.equal(str(D.body),'๑๐๒ ข้อ ๓/๒๕๖๙');A.deepEqual(D.body.map(x=>x.b).slice(0,3),[0,0,1]);A.equal(str(shared),'ที่ ๗');A.equal(str(D.secs[0].FFirstPage),'หน้า ๔');A.equal(str(D.secs[1].HEvenPages),'๘๘');A.equal(str(D.foot[0]),'ดู ๕');A.equal(str(D.end[0]),'๖');A.equal(r.changed,3+4+1+1+2+1+1);
+  await Digits.run('document',false,true);A.equal(str(D.body),'102 ข้อ 3/2569')});
+ await t('ลิงก์เว็บข้าม แต่สารบัญแปลง',async()=>{const mkD=()=>({body:[...mk('a1',{link:'mailto:a1@x.th'}),...mk('2',{link:'https://x.th/2'}),...mk('3',{link:'#_Toc3'}),...mk('4')]});
+  D=mkD();let r=await Digits.run('document',true,true);A.equal(str(D.body),'a12๓๔');A.equal(r.skipped,2);D=mkD();await Digits.run('document',true,false);A.equal(str(D.body),'a๑๒๓๔')});
+ await t('เฉพาะที่เลือก ไม่แตะส่วนอื่น',async()=>{D={body:mk('12 34')};D.sel=D.body.slice(3);await Digits.run('selection',true,true);A.equal(str(D.body),'12 ๓๔');D.sel=[];A.ok((await Digits.run('selection',true,true)).noSelection)});
+ await t('Word 2019 (API 1.3) ไม่พังเรื่องเชิงอรรถ',async()=>{api='1.3';D={body:mk('1'),foot:[mk('1')]};const r=await Digits.run('document',true,true);A.ok(r.notesUnsupported);A.equal(str(D.body),'๑');api='1.5'});
+ await t('ตัวเลข 20,000 ตัว',async()=>{D={body:mk('1234567890'.repeat(2000))};const s=Date.now();const r=await Digits.run('document',true,true);A.equal(r.changed,20000);A.ok(!/[0-9]/.test(str(D.body)));console.log('   syncs',last.syncs,Date.now()-s,'ms')});
+ await t('ปุ่ม Ribbon จบงานเสมอ และแจ้งเมื่อผิดพลาด',async()=>{await 0;let done=0;const ev={completed(){done++}};
+  D={body:mk('1')};await acts.docToThai(ev);A.equal(done,1);A.equal(dialogs.length,0);
+  D={body:[],sel:[]};await acts.selToThai(ev);A.equal(done,2);A.ok(decodeURIComponent(dialogs[0]).startsWith('https://x.io/a/message.html#กรุณาเลือก'));
+  D={body:mk('1'),fail:'AccessDenied'};await acts.docToArabic(ev);A.equal(done,3);A.ok(decodeURIComponent(dialogs[1]).includes('แก้ไขไม่ได้'))});
+ console.log(n+' ผ่านทั้งหมด')})().catch(e=>{console.error('FAIL',e);process.exit(1)});

@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0" xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="TaskPaneApp">
+<Id>7c1f0e52-6b1d-4a0e-9a53-2f8f3d6b9c41</Id>
+<Version>1.0.0.0</Version>
+<ProviderName>Arthit Fischer</ProviderName>
+<DefaultLocale>th-TH</DefaultLocale>
+<DisplayName DefaultValue="Arunlab แปลงเลข"/>
+<Description DefaultValue="แปลงเลขไทยและเลขอารบิกในเอกสาร Word ทั้งไฟล์หรือเฉพาะที่เลือก"/>
+<IconUrl DefaultValue="https://arthitf.github.io/arunlab-digits/assets/icon-32.png"/>
+<HighResolutionIconUrl DefaultValue="https://arthitf.github.io/arunlab-digits/assets/icon-64.png"/>
+<SupportUrl DefaultValue="https://arthitf.github.io/arunlab-digits/index.html"/>
+<AppDomains><AppDomain>https://arthitf.github.io</AppDomain></AppDomains>
+<Hosts><Host Name="Document"/></Hosts>
+<Requirements><Sets DefaultMinVersion="1.3"><Set Name="WordApi" MinVersion="1.3"/></Sets></Requirements>
+<DefaultSettings><SourceLocation DefaultValue="https://arthitf.github.io/arunlab-digits/taskpane.html"/></DefaultSettings>
+<Permissions>ReadWriteDocument</Permissions>
+<VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+<Hosts><Host xsi:type="Document"><DesktopFormFactor>
+<FunctionFile resid="Cmd.Url"/>
+<ExtensionPoint xsi:type="PrimaryCommandSurface"><OfficeTab id="TabHome"><Group id="DigitsGroup"><Label resid="G.L"/><Icon><bt:Image size="16" resid="th16"/><bt:Image size="32" resid="th32"/><bt:Image size="80" resid="th80"/></Icon>
+<Control xsi:type="Button" id="docToThaiBtn"><Label resid="dt.L"/><Supertip><Title resid="dt.L"/><Description resid="dt.D"/></Supertip><Icon><bt:Image size="16" resid="th16"/><bt:Image size="32" resid="th32"/><bt:Image size="80" resid="th80"/></Icon><Action xsi:type="ExecuteFunction"><FunctionName>docToThai</FunctionName></Action></Control>
+<Control xsi:type="Button" id="docToArabicBtn"><Label resid="da.L"/><Supertip><Title resid="da.L"/><Description resid="da.D"/></Supertip><Icon><bt:Image size="16" resid="ar16"/><bt:Image size="32" resid="ar32"/><bt:Image size="80" resid="ar80"/></Icon><Action xsi:type="ExecuteFunction"><FunctionName>docToArabic</FunctionName></Action></Control>
+<Control xsi:type="Menu" id="selMenu"><Label resid="sm.L"/><Supertip><Title resid="sm.L"/><Description resid="sm.D"/></Supertip><Icon><bt:Image size="16" resid="icon16"/><bt:Image size="32" resid="icon32"/><bt:Image size="80" resid="icon80"/></Icon><Items><Item id="selToThaiItem"><Label resid="st.L"/><Supertip><Title resid="st.L"/><Description resid="st.D"/></Supertip><Icon><bt:Image size="16" resid="th16"/><bt:Image size="32" resid="th32"/><bt:Image size="80" resid="th80"/></Icon><Action xsi:type="ExecuteFunction"><FunctionName>selToThai</FunctionName></Action></Item><Item id="selToArabicItem"><Label resid="sa.L"/><Supertip><Title resid="sa.L"/><Description resid="sa.D"/></Supertip><Icon><bt:Image size="16" resid="ar16"/><bt:Image size="32" resid="ar32"/><bt:Image size="80" resid="ar80"/></Icon><Action xsi:type="ExecuteFunction"><FunctionName>selToArabic</FunctionName></Action></Item></Items></Control>
+<Control xsi:type="Button" id="paneBtn"><Label resid="op.L"/><Supertip><Title resid="op.L"/><Description resid="op.D"/></Supertip><Icon><bt:Image size="16" resid="icon16"/><bt:Image size="32" resid="icon32"/><bt:Image size="80" resid="icon80"/></Icon><Action xsi:type="ShowTaskpane"><TaskpaneId>DigitsPane</TaskpaneId><SourceLocation resid="Pane.Url"/></Action></Control>
+</Group></OfficeTab></ExtensionPoint>
+</DesktopFormFactor></Host></Hosts>
+<Resources><bt:Images><bt:Image id="icon16" DefaultValue="https://arthitf.github.io/arunlab-digits/assets/icon-16.png"/><bt:Image id="icon32" DefaultValue="https://arthitf.github.io/arunlab-digits/assets/icon-32.png"/><bt:Image id="icon80" DefaultValue="https://arthitf.github.io/arunlab-digits/assets/icon-80.png"/><bt:Image id="th16" DefaultValue="https://arthitf.github.io/arunlab-digits/assets/th-16.png"/><bt:Image id="th32" DefaultValue="https://arthitf.github.io/arunlab-digits/assets/th-32.png"/><bt:Image id="th80" DefaultValue="https://arthitf.github.io/arunlab-digits/assets/th-80.png"/><bt:Image id="ar16" DefaultValue="https://arthitf.github.io/arunlab-digits/assets/ar-16.png"/><bt:Image id="ar32" DefaultValue="https://arthitf.github.io/arunlab-digits/assets/ar-32.png"/><bt:Image id="ar80" DefaultValue="https://arthitf.github.io/arunlab-digits/assets/ar-80.png"/></bt:Images>
+<bt:Urls><bt:Url id="Cmd.Url" DefaultValue="https://arthitf.github.io/arunlab-digits/commands.html"/><bt:Url id="Pane.Url" DefaultValue="https://arthitf.github.io/arunlab-digits/taskpane.html"/></bt:Urls>
+<bt:ShortStrings><bt:String id="G.L" DefaultValue="แปลงเลข"/><bt:String id="dt.L" DefaultValue="เป็นเลขไทย"/><bt:String id="da.L" DefaultValue="เป็นเลขอารบิก"/><bt:String id="sm.L" DefaultValue="เฉพาะที่เลือก"/><bt:String id="st.L" DefaultValue="เป็นเลขไทย"/><bt:String id="sa.L" DefaultValue="เป็นเลขอารบิก"/><bt:String id="op.L" DefaultValue="ตัวเลือก"/></bt:ShortStrings>
+<bt:LongStrings><bt:String id="dt.D" DefaultValue="แปลง 123 เป็น ๑๒๓ ทั้งเอกสาร"/><bt:String id="da.D" DefaultValue="แปลง ๑๒๓ เป็น 123 ทั้งเอกสาร"/><bt:String id="sm.D" DefaultValue="แปลงเฉพาะข้อความที่เลือกไว้"/><bt:String id="st.D" DefaultValue="แปลงข้อความที่เลือกเป็นเลขไทย"/><bt:String id="sa.D" DefaultValue="แปลงข้อความที่เลือกเป็นเลขอารบิก"/><bt:String id="op.D" DefaultValue="เปิดแผงแปลงเลข ดูผลและตัวเลือก"/></bt:LongStrings></Resources>
+</VersionOverrides>
+</OfficeApp>

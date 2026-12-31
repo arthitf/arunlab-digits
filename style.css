@@ -1,0 +1,9 @@
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 "Leelawadee UI",Prompt,Thonburi,Tahoma,sans-serif;color:#1b2a41;background:#fff}
+main{padding:16px}h1{font-size:19px;margin:0 0 2px;color:#143f7d}h2{font-size:15px;margin:18px 0 8px}p{margin:0 0 8px}.by{font-size:13px;color:#52617a}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+button{font:inherit;font-weight:600;min-height:62px;padding:8px;border:0;border-radius:8px;color:#fff;background:#1d56a8;cursor:pointer}button small{display:block;font-weight:400;font-size:13px}
+button[data-to=arabic]{background:#18733a}button:disabled{opacity:.5;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e8590c;outline-offset:2px}
+label{display:flex;gap:8px;align-items:flex-start;margin-top:16px}input{width:18px;height:18px;margin-top:3px;flex:none}
+#status{min-height:48px;margin-top:14px;padding:10px 12px;border-radius:8px;background:#eef2f7}#status.ok{background:#e3f3e8;color:#0f5227}#status.bad{background:#fdeae1;color:#8f2f08}
+ul,ol{margin:0;padding-left:20px}li{margin-bottom:4px}details{margin-top:14px;font-size:14px}summary{cursor:pointer;font-weight:600}
+.page{max-width:720px;margin:auto;padding:28px 20px;font-size:17px}.page h1{font-size:28px}.page h2{font-size:20px;margin-top:28px}a{color:#1d56a8}
