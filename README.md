@@ -13,7 +13,7 @@
 
 ## ทดสอบใน Word บนเว็บ
 
-หน้าแรก → Add-in → More Settings → Upload My Add-in → เลือก `manifest.xml`
+Home → Add-ins → More Add-ins → MY ADD-INS → Manage My Add-ins → Upload My Add-in → เลือก `manifest.xml`
 
 ทดสอบกับสำเนาเอกสารที่มี: เนื้อหา ตาราง หัวกระดาษ ท้ายกระดาษ เชิงอรรถ ลิงก์ ตัวยก และเลขหน้า
 
